@@ -1,0 +1,56 @@
+PWD /Users/evgx81/Yandex.Disk-evgx81.localized/postgraduate_work
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/miktex/data/le/pdftex/pdflatex.fmt
+INPUT /Users/evgx81/Yandex.Disk-evgx81.localized/postgraduate_work/vkr_structure.tex
+OUTPUT vkr_structure.log
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/article.cls
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/article.cls
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/size10.clo
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/size10.clo
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/size10.clo
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/babel.sty
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/babel.sty
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/txtbabel.def
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/arabi/bblopts.cfg
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/arabi/bblopts.cfg
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/arabi/bblopts.cfg
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/en/babel-english.tex
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/en/babel-english.tex
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/en/babel-english.tex
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/ru/babel-russian.tex
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/ru/babel-russian.tex
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/ru/babel-russian.tex
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/en/babel-en.ini
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/babel-english/english.ldf
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/babel-english/english.ldf
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/babel-english/english.ldf
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/generic/babel/locale/ru/babel-ru.ini
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/babel-russian/russianb.ldf
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/babel-russian/russianb.ldf
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/babel-russian/russianb.ldf
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/install/tex/latex/cyrillic/t2aenc.def
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/t2aenc.dfu
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/t2aenc.dfu
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/t2aenc.dfu
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/inputenc.sty
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/base/inputenc.sty
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/l3backend/l3backend-pdftex.def
+INPUT /Library/Application Support/MiKTeX/texmfs/install/tex/latex/l3backend/l3backend-pdftex.def
+INPUT ./vkr_structure.aux
+INPUT ./vkr_structure.aux
+INPUT vkr_structure.aux
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/install/tex/latex/cyrillic/t2acmr.fd
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/install/tex/latex/cyrillic/t2acmr.fd
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/install/tex/latex/cyrillic/t2acmr.fd
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/tfm/lh/lh-t2a/larm1000.tfm
+OUTPUT vkr_structure.aux
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/tfm/lh/lh-t2a/labx1000.tfm
+INPUT /Library/Application Support/MiKTeX/texmfs/install/fonts/tfm/jknappen/ec/tcrm1000.tfm
+OUTPUT vkr_structure.pdf
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/map/pdftex/pdftex.map
+INPUT vkr_structure.aux
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1000.pk
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/lh/lh-t2a/dpi600/labx1000.pk
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/lh/lh-t2a/dpi600/labx1000.pk
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/lh/lh-t2a/dpi600/larm1000.pk
+INPUT /Users/evgx81/Library/Application Support/MiKTeX/texmfs/data/fonts/pk/ljfour/lh/lh-t2a/dpi600/larm1000.pk

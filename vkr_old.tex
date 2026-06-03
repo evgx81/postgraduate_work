@@ -1,0 +1,117 @@
+
+\documentclass[12pt,a4paper]{report}
+
+\usepackage[english,russian]{babel} %Языки
+\usepackage[utf8]{inputenc} %Кодировка
+
+\usepackage{amsmath,amsthm}
+\usepackage{amsfonts}  %mathbb, mathbf, mathfrac
+\usepackage{amssymb}   %mathbb, mathbf
+\usepackage{latexsym}
+\usepackage{amscd}
+\usepackage[mathscr]{eucal}
+\usepackage[all]{xy}
+\usepackage{indentfirst} %Красная строка в первом абзаце.
+\usepackage{makeidx}
+\usepackage[pdftex]{graphicx}
+\usepackage[bookmarksnumbered, colorlinks, plainpages, pdftex, unicode]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue, anchorcolor=blue, citecolor=black, urlcolor=blue, filecolor=blue, pdftoolbar=true}
+
+\renewcommand{\baselinestretch}{1.0} %межстрочный интервал
+
+\pagestyle{plain}
+\pagestyle{myheadings}
+\textheight=240mm \textwidth=162mm \voffset=-26mm \oddsidemargin=-1.5mm \evensidemargin=0mm % Размер полей документа
+
+\allowdisplaybreaks %Позволяет разрывать align на 2 страницы.
+
+\newtheorem{example}{Пример}
+
+\begin{document}
+
+\section{Постановка задачи}
+Необходимо написать клиент-серверное приложение, реализующее систему хранения и вывода изображений мебели и предметов интерьера.
+В общем случае, наше приложение описывает интернет-магазин товаров, представляющих собой общую информацию о товаре
+(наименование, бренд, размер, цвет, материал и т.д.) и его изображения.
+Пользователь нашего сервиса имеет возможность формировать сеты товаров - 
+структуры, которая включает в себя все выбранные товары. 
+Пользователь отправляет сет товаров на рендеринг и выводит результаты обработки пользователю.
+Более подробно о внутренней структуре приложения будет сказано ниже.
+
+\begin{enumerate}
+  \item Главная страница, на которой отображаются сеты товаров;
+  \item Карточка сета, на которой выводится расширенная информация содержимом его товаров);
+  \item Страница создания сета, которая предоставляет функционал создания сета.
+\end{enumerate}
+
+
+Наше приложение состоит из трех частей:
+\begin{enumerate}
+  \item Сервер, который взаимодействует некоторым сторонним сервисом моделирования изображений и предоставляет функционал взаимодействия с клиентом;
+  \item Клиент, который обрабатывает действия пользователя на сайте;
+  \item База данных, которая хранит данные о товарах мебели и предметов интерьера.
+\end{enumerate}
+
+Сервер взаимодействует по \href{https://ru.wikipedia.org/wiki/API}{API} с сервисом, который моделирует и визуализирует изображения товаров.
+В работе не приводится описание механизма работы сервиса, поскольку он реализован сторонней организацией. 
+
+Наше приложение, используя функционал сервиса, создает новую задачу рендеринг, передвая данные о сете товаров.
+
+Сторонний сервис обрабатывает данные сета товаров и сохраняет ссылки на результаты обработки. 
+
+Результатами рендеринга являются:
+\begin{enumerate}
+  \item ссылки изображения сета товаров;
+  \item ссылки на последовательности - интерактивный элемент, с которым пользователь может взаимодействовать);
+  \item ссылка на видео сета товаров;
+\end{enumerate}
+
+Наше приложение, используя функционал API, получает результаты рендеринга и сохраняет в базу данных.
+Клиент пользуется методами сервера, для получения результатов рендеринга и ввода их пользователю.
+
+\begin{example} Дан набор изображений некоторых товаров. 
+  \begin{figure}[h]
+    \begin{center}
+      \begin{minipage}[h]{0.3\linewidth}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_1.png}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_2.png}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_3.png}
+      \end{minipage}
+      \begin{minipage}[h]{0.3\linewidth}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_4.png}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_5.png}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_6.png}
+      \end{minipage}
+      \begin{minipage}[h]{0.3\linewidth}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_7.png}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_8.png}
+        \includegraphics[width=\textwidth]{images/init_task_example/product_9.png}
+      \end{minipage}
+    \end{center}
+    \caption{Исходные изображения товаров}
+  \end{figure}
+\end{example}
+
+
+\begin{figure}
+  \begin{center} 
+    \begin{minipage}[h]{0.3\linewidth}
+      \includegraphics[width=\textwidth]{images/init_task_example/set_1.png}
+      \includegraphics[width=\textwidth]{images/init_task_example/set_2.png}
+      \includegraphics[width=\textwidth]{images/init_task_example/set_3.png}
+    \end{minipage}
+  \end{center}
+  \caption{Результирующие изображения набора товаров}
+\end{figure}
+
+
+\begin{figure}
+  \begin{center}
+  \includegraphics[width=0.68\textwidth]{images/init_task_example/sequence_1.png} 
+  \end{center}
+  \caption{Результирующие последовательности набора товаров}
+\end{figure}
+
+Пример результирующего \href{https://ik.imagekit.io/stylumpro/sets/generated/auto/Armchair/3A5F82D34F8744DBACE8B536B10D94AC/3A5F82D34F8744DBACE8B536B10D94AC_Dy27Lztbp.mp4}{видеофайла}.
+
+\end{document}

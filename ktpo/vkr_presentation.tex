@@ -1,0 +1,179 @@
+\documentclass[12pt,aspectratio=169]{beamer}
+\usepackage[russian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,latexsym}
+%\usepackage[mathscr]{eucal}  %Открывает альтернативный каллиграфический шрифт.
+
+%Далее можно выбрать ТЕМУ.
+%\usetheme{default}
+%\usetheme{AnnArbor}
+\usetheme{CambridgeUS}
+%\usetheme{Goettingen}
+%\usetheme{Montpellier}
+%\usetheme{Szeged}
+%\usecolortheme{default}
+%\usecolortheme{beaver}
+%\usecolortheme{crane}
+%\usecolortheme{dolphin}
+%\usecolortheme{rose}
+\usecolortheme{seahorse}
+%\usecolortheme{wolverine}
+
+
+\newcommand{\n}{b}
+\DeclareMathOperator{\Real}{Re}
+
+\hyphenpenalty=1000
+\title[Приближение решения начальной задачи]{Приближение решения начальной задачи рядами Лагерра}
+\author[Е.Д. Хороших]{Евгения Дмитриевна Хороших}
+\institute[]{Воронежский государственный университет\\}
+\date{10 декабря 2024}
+
+\begin{document}
+\begin{frame} %0
+\begin{center}
+\titlepage Тема научной конференции\\
+%10 декабря 2024
+\end{center}
+\end{frame}
+
+\begin{frame}\frametitle{Содержание}
+  \begin{enumerate}
+    \item Введение
+    \item Цель и постановка задач
+    \item Функции Лагерра 
+    \item Алгоритм построения приближения 
+    \item Оценка точности
+    \item Оптимальный выбор $\tau$
+    \item Заключение
+  \end{enumerate}
+\end{frame}
+
+
+\begin{frame}\frametitle{Введение}
+Рассмотрим линейное дифференциальное уравнение
+\begin{equation}\label{e:eq:0}
+u'(t)=Au(t)+f(t)
+\end{equation}
+с постоянным матричным коэффициентом $A$ размера $M\times M$.
+
+Решение начальной задачи представимо в виде
+\begin{equation}\label{e:H:0}
+u(t)=\mathcal H(t)u_0+\int_{0}^{t}\mathcal H(t-s)f(s)\,ds,
+\end{equation}
+где $\mathcal H(t)=e^{At}$, $t\ge0$,~--- импульсная характеристика.
+\end{frame}
+
+%\begin{frame}\frametitle{Постановка задачи}
+%Мы можем посчитать функцию $\mathcal H$ спектральными методами почти точно, однако громоздкая формула будет замедлять вычисления. 
+%В работе для вычисления функций $\mathcal H$ взят метод разложения в ряд по функциям Лагерра.
+%Основная цель в использовании разложения по функциям Лагерра состоит в упрощении представления для $\mathcal H$ за счет потери точности.
+%\end{frame}
+
+\begin{frame}\frametitle{Функции Лагерра}
+Пусть $\tau>0$~--- произвольное число.
+Функции
+\begin{equation}\label{e:Laguerre functions}
+l_{n,\tau}(t)=\sqrt{\tau}\,e^{-\tau t/2}L_n(\tau t),\qquad t\ge0,\;\;n=0,1,\dots,
+\end{equation}
+будем называть \emph{функциями Лагерра}.
+\begin{equation*}
+\int_0^\infty l_{n,\tau}(t)\,l_{m,\tau}(t)\,dt=\delta_{nm},\qquad n,m=0,1,\dots.
+\end{equation*}
+\end{frame}
+
+\begin{frame}{Ряд Лагерра матричной экспоненты}
+%Подчеркнем: каждый элемент матрицы $\mathcal H$ является линейной комбинацией функций вида $t\mapsto t^je^{\lambda_k t}$, где $\text{Re} \lambda_k < 0$.
+%Поэтому импульсная характеристика $\mathcal H$ принадлежит $L_2[0,\infty)$. Таким образом, $H_A$ раскладывается в сходящийся по норме $L_2$ \emph{ряд Лагерра}
+Функция $\mathcal H$ раскладывается в сходящийся по норме $L_2$ \emph{ряд Лагерра}
+\begin{align}
+\mathcal H=\sum_{n=0}^\infty R_{n,\tau,A}\,l_{n,\tau},
+\text{ где }
+R_{n,\tau,A}=\int_0^\infty \mathcal H(t)\,l_{n,\tau}(t)\,dt.
+\end{align}
+Для нахождения точности приближения используется следующая формула
+\begin{equation*}
+\lVert \mathcal H - \mathcal H_{N,\tau,A}\rVert_{L_2[0,\infty)}=\sqrt{\int_{0}^{\infty}\bigl\lVert \mathcal H(t)-\mathcal H_{N,\tau,A}(t)\bigr\rVert^2\,dt}.
+\end{equation*}
+\end{frame}
+
+\begin{frame}{Вычисление коэффициентов Лагерра}
+Для $\Real\lambda<0$ рассмотрим вспомогательную функцию
+\begin{equation*}
+h_{\lambda}(t)=e^{\lambda t},\qquad t>0.
+\end{equation*}
+Обозначим через $r_{n,\tau,\lambda}$ коэффициенты Лагерра функции $h_{\lambda}$ в ортонормированном базисе $l_{n,\tau}$:
+\begin{equation}\label{e:func r}
+r_{n,\tau,\lambda}=\int_0^\infty h_{\lambda}(t)\,l_{n,\tau}(t)\,dt
+=\int_0^\infty \,e^{\lambda t}\,l_{n,\tau}(t)\,dt,\qquad  n=0,1,\dots.
+\end{equation}
+\end{frame}
+
+\section{Вычислительные формулы}
+\begin{frame}{Вычисление коэффициентов Лагерра}
+
+\textbf{Предложение 1.}
+Справедлива формула
+\begin{equation*}
+r_{n,\tau,\lambda}=-\frac{2\sqrt{\tau}(2\lambda+\tau)^n}{(2\lambda-\tau)^{n+1}},\qquad n=0,1,\dots.
+\end{equation*}
+
+\textbf{Следствие 2.}
+\textit{Коэффициенты $R_{n,\tau,A}$ являются результатом подстановки матрицы $A$ в функцию $\lambda\mapsto r_{n,\tau,\lambda}$:
+\begin{equation*}
+R_{n,\tau, A}=-2\sqrt{\tau}(2A+\tau\mathbf1)^n(2A-\tau\mathbf1)^{-n-1},\qquad n=0,1,\dots.
+\end{equation*}
+}
+\end{frame}
+
+\begin{frame}{Оценка точности}
+Для $\Real\lambda<0$ и натурального числа $N$ рассмотрим функцию
+\begin{equation}\label{e:func zeta}
+\zeta(N,\tau,\lambda)
+=\int_0^\infty \Bigl\lvert \,e^{\lambda t}-\sum_{n=0}^{N}\,r_{n,\tau,\lambda}\,l_{n,\tau}(t)\Bigr\rvert^2\,dt.
+\end{equation}
+
+\textbf{Теорема 3.}
+Тогда имеет место оценка снизу
+\begin{equation}\label{e:est:below}
+\sqrt{\max_{k}\zeta(N,\tau,\lambda_k)}\le\lVert \mathcal H- \mathcal H_{N,\tau,A}\rVert_{L_2[0,\infty)},
+\end{equation}
+а при условии, что $A$ диагонализуема~--- оценка сверху
+\begin{equation}\label{e:est:above}
+\begin{split}
+\lVert \mathcal H-\mathcal H_{N,\tau,A}\rVert_{L_2[0,\infty)}
+&\le\varkappa(T)\sqrt{\sum_{k=0}^{M}\zeta(N,\tau,\lambda_k)},
+\end{split}
+\end{equation}
+где $\lambda_k$, $k=1,2,\dots,M$,~--- собственные числа матрицы $A$.
+\end{frame}
+\begin{frame}{Оптимальный выбор $\tau$}
+Рассмотрим функцию
+\begin{equation*}
+\rho(N,\tau)=\sum_{k=0}^{M}\zeta(N,\tau,\lambda_k),
+\end{equation*}
+где $\lambda_k$~--- собственные значения матрицы $A$.
+
+По теореме 3 значение оценки $\lVert \mathcal H_{A}- \mathcal H_{N,\tau_0,A}\rVert_{L_2[0,\infty)}$ при $N=30$ получалось равным $10^{-8}$, используя алгоритм оптимального выбора $\tau$. 
+\end{frame}
+
+\begin{frame}{Заключение}
+  Таким образом, в работе был предложен и реализован нахождения решения начальной задачи с помощью рядов Лагерра, который позволяет получить решение достатачно быстро.
+Более того, был предложен способ улучшения точности решения за счет оптимального выбора параметра масштабирования.
+\end{frame}
+
+\begin{frame}{Список использованных источников}
+ \begin{itemize}
+   \item Годунов,~С.~К., Обыкновенные дифференциальные уравнения с постоянными
+  коэффициентами {\rm:} учебное пособие~/ С.~К.~Годунов., Новосибирск~: Издательство Новосибирского университета, 1994.
+  \item О разложении импульсной характеристики в ряд по
+  функциям Лагерра~/ В.~Г.~Курбатов, Хороших~Е.~Д.~// Актуальные проблемы
+  прикладной математики, информатики и механики : сборник трудов Международной
+  научной конференции, Воронеж, 4–6 декабря 2023 г., Воронеж~: Издательство <<Научно-исследовательские публикации>>, 2024.
+  \item Суетин,~П.~К., Классические ортогональные многочлены~/ П.~К.~Суетин.
+\end{itemize}
+
+\end{frame}
+
+\end{document}
+
